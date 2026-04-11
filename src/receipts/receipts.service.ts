@@ -6,12 +6,14 @@ import { Repository } from 'typeorm';
 import { Receipt } from '../database/entities/receipts.entity';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
 import { UpdateReceiptDto } from './dto/update-receipt.dto';
+import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Injectable()
 export class ReceiptsService {
   constructor(
     @InjectRepository(Receipt)
     private readonly receiptRepo: Repository<Receipt>,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async findAll() {
@@ -33,6 +35,12 @@ export class ReceiptsService {
       name: dto.name,
       price: dto.price,
     });
+    const saved = await this.receiptRepo.save(receipt);
+    
+    this.notifications.notify('receipt_created', {
+    receiptId: saved.receiptId,
+    price: saved.price,
+  });
 
     return this.receiptRepo.save(receipt);
   }
@@ -40,14 +48,11 @@ export class ReceiptsService {
   async update(receiptId: string, dto: UpdateReceiptDto) {
     const receipt = await this.findOne(receiptId);
 
-    if (dto.issuedAt !== undefined)
-      receipt.issuedAt = new Date(dto.issuedAt);
+    if (dto.issuedAt !== undefined) receipt.issuedAt = new Date(dto.issuedAt);
 
-    if (dto.name !== undefined)
-      receipt.name = dto.name;
+    if (dto.name !== undefined) receipt.name = dto.name;
 
-    if (dto.price !== undefined)
-      receipt.price = dto.price;
+    if (dto.price !== undefined) receipt.price = dto.price;
 
     return this.receiptRepo.save(receipt);
   }

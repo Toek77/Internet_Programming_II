@@ -1,5 +1,11 @@
 /* eslint-disable prettier/prettier */
-import { IsDateString, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import {
+  IsDateString,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
 export class UpdateReceiptDto {
   @IsOptional()
