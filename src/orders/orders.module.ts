@@ -3,6 +3,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 import { CoreModule } from 'src/core/core.module';
+import { ReceiptsModule } from '../receipts/receipts.module';
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { CoreModule } from 'src/core/core.module';
         },
       },
     ]),
-    CoreModule, // ✅ THIS FIXES YOUR ERROR
+    CoreModule, 
+    ReceiptsModule
   ],
 
   controllers: [OrdersController],

@@ -1,0 +1,27 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Category {
+  id: Int!
+  name: String!
+}
+
+type Product {
+  id: Int!
+  name: String!
+  price: Float!
+  categoryId: Int!
+  category: Category
+}
+
+type Query {
+  categories: [Category!]!
+  products: [Product!]!
+  product(id: String!): Product!
+}
+
+type Mutation {
+  createCategory(name: String!): Category!
+  createProduct(name: String!, price: Float!, categoryId: String!): Product!
+}

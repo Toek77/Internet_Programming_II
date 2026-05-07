@@ -1,25 +1,28 @@
 import {
-  CallHandler,
-  ExecutionContext,
   Injectable,
   NestInterceptor,
+  ExecutionContext,
+  CallHandler,
 } from '@nestjs/common';
-
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const req = context.switchToHttp().getRequest();
-    const { method, url } = req;
+    const request = context.switchToHttp().getRequest();
 
-    const start = Date.now();
+    // ✅ Check if this is an HTTP request or GraphQL request
+    if (request && request.method && request.url) {
+      const { method, url } = request;
+      console.log(`${method} ${url}`);
+    } else {
+      console.log('GraphQL request');
+    }
 
     return next.handle().pipe(
       tap(() => {
-        const ms = Date.now() - start;
-        console.log(`[HTTP] ${method} ${url} - ${ms}ms`);
+        console.log('Request completed');
       }),
     );
   }
